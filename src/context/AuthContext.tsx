@@ -39,20 +39,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     let active = true;
     (async () => {
       try {
+        const token = getSavedToken();
+        if (!token) {
+          const savedTheme = (localStorage.getItem('taskflow_guest_theme') as ThemeMode) || 'system';
+          applyThemeToDocument(savedTheme);
+          if (active) setLoading(false);
+          const mode = await dataClient.initMode();
+          if (active) setBackendMode(mode);
+          return;
+        }
+
         const mode = await dataClient.initMode();
         if (!active) return;
         setBackendMode(mode);
-        const token = getSavedToken();
-        if (token) {
-          const me = await dataClient.getMe();
-          if (!active) return;
-          setUser(me.user);
-          setSettings(me.settings);
-          applyThemeToDocument(me.settings.theme);
-        } else {
-          const savedTheme = (localStorage.getItem('taskflow_guest_theme') as ThemeMode) || 'system';
-          applyThemeToDocument(savedTheme);
-        }
+        const me = await dataClient.getMe();
+        if (!active) return;
+        setUser(me.user);
+        setSettings(me.settings);
+        applyThemeToDocument(me.settings.theme);
       } catch {
         saveToken(null);
       } finally {
