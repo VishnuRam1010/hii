@@ -28,6 +28,30 @@
       "created_at": "2026-12-09T00:59:07.063Z",
       "sender": "macOS",
       "is_cancelled": false
+    },
+    {
+      "id": "32683684-f58c-4e8b-8088-6e1a93a35442",
+      "role": "user",
+      "content": "can I export theproject from github",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-09T00:59:37.345Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "da85a457-0784-4cfe-806a-d7323860ccd8",
+      "role": "agent",
+      "content": "Your project doesn't have a GitHub repository connected yet—right now it's saved automatically here, and I can't create a repository or push to one directly.\n\nTo put it on GitHub (so you can export, clone, or download it from there), **tap the GitHub mark at the top of the chat** to connect a repository. Once you connect one, your project's entire history will go there automatically.",
+      "status": "completed",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "32683684-f58c-4e8b-8088-6e1a93a35442",
+      "created_at": "2026-12-09T00:59:44.664Z",
+      "sender": "macOS",
+      "is_cancelled": false
     }
   ]
 }
